@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-platform-blue
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: order-platform
+      color: blue
+  template:
+    metadata:
+      labels:
+        app: order-platform
+        color: blue
+    spec:
+      containers:
+        - name: app
+          image: registry.example.com/order-platform:latest
+          ports:
+            - containerPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-platform-green
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: order-platform
+      color: green
+  template:
+    metadata:
+      labels:
+        app: order-platform
+        color: green
+    spec:
+      containers:
+        - name: app
+          image: registry.example.com/order-platform:latest
+          ports:
+            - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: order-platform-svc
+spec:
+  selector:
+    app: order-platform
+    color: blue
+  ports:
+    - port: 80
+      targetPort: 8080
